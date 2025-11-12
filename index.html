@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Nurtilek Shop — Онлайн дүкөн</title>
+  <meta name="description" content="Nurtilek Shop — спорт тамактануу, креатин, протеин, гейнер. Бекер GitHub Pages үчүн демо." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="brand">🛒 Nurtilek Shop</h1>
+      <nav class="main-nav">
+        <button id="btnShop" class="nav-btn active">Дүкөн</button>
+        <button id="btnAdmin" class="nav-btn">Админ</button>
+      </nav>
+      <div class="cart" id="cartBtn" title="Себет">
+        <span id="cartCount">0</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- SHOP -->
+    <section id="shopSection" class="section">
+      <h2 class="section-title">Биздин тандап алынган товарлар</h2>
+      <div id="productList" class="product-grid"></div>
+      <div class="empty-note" id="emptyNote">Азырынча товар жок — админ аркылуу кош. 😊</div>
+    </section>
+
+    <!-- ADMIN -->
+    <section id="adminSection" class="section hidden">
+      <h2 class="section-title">Админ: жаңы товар кошуу</h2>
+      <form id="productForm" class="card form-card">
+        <div class="row">
+          <label>Товардын аты</label>
+          <input id="productName" type="text" placeholder="Мисалы: Gold Whey 1kg" required />
+        </div>
+        <div class="row">
+          <label>Баасы (сом)</label>
+          <input id="productPrice" type="number" placeholder="2500" min="0" required />
+        </div>
+        <div class="row">
+          <label>Сүрөт URL (же бош калтырсаңиз демо сүрөт коюлат)</label>
+          <input id="productImg" type="url" placeholder="https://..." />
+        </div>
+        <div class="row actions">
+          <button type="submit" class="btn btn-primary">➕ Кошуу</button>
+          <button type="button" id="clearAll" class="btn btn-danger">Бардыгын өчүрүү</button>
+        </div>
+      </form>
+
+      <h3 class="subhead">Бардык товарлар (редактор)</h3>
+      <div id="adminList" class="product-grid"></div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Nurtilek Shop — Бардык укуктар корголгон</p>
+      <p class="small">GitHub Pages демо — сайт файлдары localStorage аркылуу сакталат.</p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
